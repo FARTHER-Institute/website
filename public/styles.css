@@ -47,7 +47,7 @@
   --shadow-lg: 0 24px 60px rgba(13, 28, 20, 0.16);
 
   --container: 1180px;
-  --header-height: 76px;
+  --header-height: 92px;
 }
 
 *,
@@ -150,9 +150,20 @@ button {
 }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
   flex-shrink: 0;
+  transition: filter 0.25s ease;
+}
+
+.site-header.is-scrolled .brand-mark {
+  filter: brightness(0) saturate(100%) invert(13%) sepia(24%) saturate(850%) hue-rotate(96deg) brightness(95%) contrast(94%);
+}
+
+.site-footer .brand-mark {
+  width: 105px;
+  height: 105px;
 }
 
 .brand-text {
