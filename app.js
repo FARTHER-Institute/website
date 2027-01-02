@@ -26,6 +26,19 @@
         navToggle.setAttribute("aria-expanded", "false");
       });
     });
+
+    const desktopMedia = window.matchMedia("(min-width: 821px)");
+    const closeMobileDrawerOnDesktop = (e) => {
+      if (e.matches) {
+        mobileDrawer.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+    };
+    if (desktopMedia.addEventListener) {
+      desktopMedia.addEventListener("change", closeMobileDrawerOnDesktop);
+    } else if (desktopMedia.addListener) {
+      desktopMedia.addListener(closeMobileDrawerOnDesktop);
+    }
   }
 
   // Copy contact email
@@ -50,7 +63,8 @@
       tag: "Affiliation",
       date: "August 10, 2026",
       title: "UM and FARTHER Institute Affiliation",
-      url: "https://farther.org/f/um-and-farther-institute-affiliation",
+      url: "mission.html",
+      linkLabel: "Explore Our Mission →",
       paragraphs: [
         "The FARTHER Institute and the University of Montana have signed a Memorandum of Understanding (MOU) formally designating the institute as an affiliated entity.",
         "This affiliation deepens regional collaboration between university research capabilities and community-based forest and rangeland resilience initiatives across Missoula, Montana, and the wider region."
@@ -60,7 +74,8 @@
       tag: "Network",
       date: "November 1, 2025",
       title: "Partnerships Across the Restoration Economy",
-      url: "https://farther.org/f/partnerships",
+      url: "partners.html",
+      linkLabel: "Explore Partners →",
       paragraphs: [
         "FARTHER is building a connected, inclusive partner network spanning research universities, tribal partners, federal and state land management agencies, business and industry, and workforce and economic development groups.",
         "Together, partners co-create products, tools, and services for the restoration economy in forest and rangeland industries—bridging the gap so use-inspired research reaches communities and the market."
@@ -70,7 +85,8 @@
       tag: "NSF Award",
       date: "August 27, 2025",
       title: "FARTHER Part of NSF R2I2 Development Award",
-      url: "https://farther.org/f/farther-part-of-nsf-r212-development-award",
+      url: "ridr.html",
+      linkLabel: "Explore RIDR Initiative →",
       paragraphs: [
         "FARTHER is a core partner in the Northern Great Plains Regional Incubator for Drought Resiliency (RIDR), supported by a 2-year, $500k Phase 1 NSF R2I2 planning grant positioning the coalition for a $15M Phase 2 proposal in 2027.",
         "Covering Montana, Wyoming, North Dakota, South Dakota, and Nebraska, RIDR integrates remote sensing, predictive modeling, in-situ sensor networks (including UMRB Mesonets), data science, and machine learning directly into the operational workflows of agricultural and resource management entities.",
@@ -105,6 +121,7 @@
       modalTitle.textContent = item.title;
       modalBody.innerHTML = item.paragraphs.map((p) => `<p>${p}</p>`).join("");
       modalExtLink.href = item.url;
+      modalExtLink.textContent = item.linkLabel;
 
       backdrop.classList.add("is-open");
       backdrop.setAttribute("aria-hidden", "false");

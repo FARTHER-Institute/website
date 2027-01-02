@@ -305,6 +305,12 @@ button {
   display: block;
 }
 
+@media (min-width: 821px) {
+  .mobile-drawer.is-open {
+    display: none;
+  }
+}
+
 .mobile-drawer ul {
   list-style: none;
   display: flex;
@@ -398,8 +404,8 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: calc(var(--header-height) + 72px);
-  padding-bottom: 84px;
+  padding-top: calc(var(--header-height) + 28px);
+  padding-bottom: 52px;
   background-color: var(--pine-950);
   color: var(--white);
   overflow: hidden;
@@ -446,7 +452,7 @@ button {
   position: relative;
   z-index: 3;
   max-width: 780px;
-  padding-block: 32px 64px;
+  padding-block: 16px 24px;
 }
 
 .eyebrow-pill {
@@ -470,7 +476,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--sage-200);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .hero h1 {
@@ -479,7 +485,7 @@ button {
   font-weight: 600;
   line-height: 1.09;
   letter-spacing: -0.02em;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   color: var(--white);
 }
 
@@ -488,7 +494,7 @@ button {
   line-height: 1.65;
   color: rgba(244, 241, 234, 0.88);
   max-width: 640px;
-  margin-bottom: 34px;
+  margin-bottom: 28px;
 }
 
 .hero-actions {
